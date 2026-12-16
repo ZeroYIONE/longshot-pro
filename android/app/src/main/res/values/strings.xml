@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">长截图</string>
+    <string name="accessibility_description">长截图自动滚动服务：仅用于在你主动开始截图后模拟上下滑动并截取屏幕，不读取屏幕上的文字内容，不记录按键，不联网。</string>
+</resources>

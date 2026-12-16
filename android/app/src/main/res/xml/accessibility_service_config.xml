@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/accessibility_description"
+    android:accessibilityFlags="flagDefault"
+    android:canPerformGestures="true"
+    android:canTakeScreenshot="true"
+    android:notificationTimeout="100" />
+<!--
+  刻意不声明 accessibilityEventTypes，也不声明 canRetrieveWindowContent：
+  服务不接收任何界面事件、不读取控件树文本、不记录按键。
+  它只做两件事：注入滚动手势 + 调用系统截图。
+  这样在应用商店审核和用户信任上都更容易解释。
+-->

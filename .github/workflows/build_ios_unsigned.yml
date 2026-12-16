@@ -1,0 +1,46 @@
+name: Build Unsigned IPA
+
+# 云端 macOS 编译，产出未签名 IPA。
+# 签名在你的 iPhone 上用 SideStore + 免费 Apple ID 完成。
+# 仓库中不保存任何证书、私钥、Team ID。
+#
+# 注意：BroadcastExtension（录屏扩展）需要在 Xcode 里手动加入 Runner target，
+# 云端构建默认只打包主 App。若录屏扩展缺失，iOS 端仍可用「相册选图拼接」。
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter 3.50.3
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.3'
+          cache: true
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: Build iOS (no codesign)
+        run: flutter build ios --release --no-codesign
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ipa/Payload/
+          cd build/ipa
+          zip -qr ../LongShotPro.ipa Payload
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LongShotPro-ipa
+          path: build/LongShotPro.ipa
+          retention-days: 30

@@ -1,0 +1,72 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# 本机路径配置（云端会自己生成，绝不能上传）
+/android/local.properties
+/android/.gradle/
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/flutter_export_environment.sh
+
+# 签名与证书（绝不能提交）
+*.jks
+*.keystore
+key.properties
+*.p12
+*.mobileprovision
+/ios/Config/Local.xcconfig
+
+# 依赖与构建缓存
+/ios/Pods/
+/ios/.symlinks/
+/ios/*.xcworkspace
+/ios/*.xcodeproj/
+/android/app/src/main/java/io/flutter/plugins/
+/android/build/
+/ios/build/
+/ios/Flutter/ephemeral/

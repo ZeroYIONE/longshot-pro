@@ -1,0 +1,23 @@
+name: longshot_pro
+description: "长截图工具：相册选图拼接 + 录屏抽帧 + 手动折返 + 自动换向（自用，Android / iOS 17.0.1+）"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  path_provider: ^2.1.5
+  image_picker: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
