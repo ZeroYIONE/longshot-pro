@@ -28,15 +28,15 @@ jobs:
           flutter-version: '3.50.3'
           cache: true
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
+      # 注意：不要用 android-actions/setup-android@v3，
+      # 它会尝试安装已下架的 "tools" 包导致失败（Failed to find package 'tools'）。
+      # ubuntu-latest 自带 Android SDK（/usr/local/lib/android/sdk），直接用 sdkmanager 装组件即可。
       - name: Accept licenses
         run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
 
       - name: Install SDK platform 36 & build-tools 36
         run: |
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Flutter doctor
         run: flutter doctor -v
