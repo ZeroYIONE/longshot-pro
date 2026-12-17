@@ -53,7 +53,7 @@ object RowHashStitcher {
      * 计算一张 Bitmap 从 startY 到 endY 每一行的行特征。
      * 直接读像素数组，避免逐像素 getPixel 的开销。
      */
-    fun rowSignatures(bmp: Bitmap, startY: Int, endY: Int): Array<RowSig> {
+    private fun rowSignatures(bmp: Bitmap, startY: Int, endY: Int): Array<RowSig> {
         val w = bmp.width
         val maskCols = (w * RIGHT_MASK_RATIO).toInt().coerceAtLeast(2)
         val usableW = w - maskCols

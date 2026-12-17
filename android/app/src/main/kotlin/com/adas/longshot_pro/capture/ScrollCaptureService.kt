@@ -99,8 +99,10 @@ class ScrollCaptureService : AccessibilityService() {
 
     private fun takeShotWithRetry(attempt: Int) {
         if (!running) return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            takeScreenshot(object : TakeScreenshotCallback {
+        // 新版 SDK 的 takeScreenshot 是三参数版本：takeScreenshot(displayId, executor, callback)
+        // 需要 Android 14 (API 34) 及以上。
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            takeScreenshot(0, mainExecutor, object : TakeScreenshotCallback {
                 override fun onSuccess(screenshot: ScreenshotResult) {
                     val hw: HardwareBuffer? = screenshot.hardwareBuffer
                     val soft = hw?.let {
@@ -122,8 +124,8 @@ class ScrollCaptureService : AccessibilityService() {
                 }
             })
         } else {
-            // API 30 以下无法用无障碍截图，提示降级到手动模式
-            Log.w(TAG, "SDK < 30，无障碍截图不可用")
+            // Android 13 及以下无法用无障碍截图，请改用手动拖动模式
+            Log.w(TAG, "自动滚动截图需要 Android 14 及以上")
             running = false
             pushStatus(running = false)
         }

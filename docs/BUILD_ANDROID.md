@@ -62,7 +62,7 @@ adb install -r build\app\outputs\flutter-apk\app-release.apk
 ## 五、版本要求
 
 - 手动拖动模式：Android 8.0（API 26）及以上。
-- 自动滚动模式：Android 11（API 30）及以上（系统截图接口限制）。
+- 自动滚动模式：Android 14（API 34）及以上（新版 `takeScreenshot` 接口限制）。
 - 部分国产 ROM 会限制无障碍服务，需要在「设置 → 应用 → 权限 → 允许受限制的设置」里放行。
 
 ## 六、常见问题

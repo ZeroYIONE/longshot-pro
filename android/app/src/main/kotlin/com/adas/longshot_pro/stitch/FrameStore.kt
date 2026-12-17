@@ -118,7 +118,9 @@ class FrameStore(
     fun export(): Bitmap {
         flushTail()
         val first = tileFiles.firstOrNull() ?: return tail ?: Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
-        val w = BitmapFactoryDecode(first)
+        val firstBmp = BitmapFactoryDecode(first)
+        val w = firstBmp.width
+        firstBmp.recycle()
         val out = Bitmap.createBitmap(w, canvasHeight, Bitmap.Config.ARGB_8888)
         val c = Canvas(out)
         var y = 0
