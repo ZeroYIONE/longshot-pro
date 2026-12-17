@@ -50,7 +50,7 @@ class HomePage extends StatelessWidget {
             // iOS 录屏抽帧
             if (bridge.isIOS)
               _EntryCard(
-                icon: Icons.screen_record_outlined,
+                icon: Icons.videocam_outlined,
                 title: '录屏抽帧',
                 subtitle: '开启系统录屏，自己匀速滑，App 自动抽帧拼接',
                 color: const Color(0xFFE06A2E),

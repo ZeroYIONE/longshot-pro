@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../models/stitch_models.dart' show CaptureSession;
+import '../models/stitch_models.dart' show CaptureMode, CaptureSession;
 import '../services/native_bridge.dart';
 import 'preview_page.dart';
 

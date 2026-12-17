@@ -112,7 +112,8 @@ class ScrollCaptureService : AccessibilityService() {
                 }
 
                 override fun onFailure(errorCode: Int) {
-                    if (errorCode == ERROR_INTERVAL_TIME_SHORT && attempt < 3) {
+                    // ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT：截图间隔太短，需要重试
+                    if (errorCode == ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT && attempt < 3) {
                         handler.postDelayed({ takeShotWithRetry(attempt + 1) }, 300)
                     } else {
                         Log.w(TAG, "takeScreenshot failed: $errorCode")

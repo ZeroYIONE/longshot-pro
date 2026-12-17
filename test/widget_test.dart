@@ -1,30 +1,27 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// 长截图 App 的最小冒烟测试：验证首页能正常渲染、四个入口标题存在。
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 import 'package:longshot_pro/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('首页渲染与入口标题', (WidgetTester tester) async {
+    await tester.pumpWidget(const LongShotApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // 标题
+    expect(find.text('长截图'), findsOneWidget);
+    expect(find.text('把长内容拼成一张图'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // 双端共有的入口
+    expect(find.text('相册选图拼接'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // 平台相关入口至少存在一个（Android 手动/自动，iOS 录屏）
+    final platformEntries = [
+      find.text('录屏抽帧'),
+      find.text('手动拖动截图'),
+      find.text('自动滚动截图'),
+    ];
+    expect(platformEntries.any((f) => f.evaluate().isNotEmpty), isTrue);
   });
 }

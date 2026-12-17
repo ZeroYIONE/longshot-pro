@@ -223,10 +223,10 @@ class NativeBridge(
 
     private fun sessionStatus(): Map<String, Any?> = mapOf(
         "mode" to "manualCapture",
-        "running" to (ManualCaptureService.isRunning || ScrollCaptureService.isRunning),
+        "running" to (ManualCaptureService.isRunning || ScrollCaptureService.running),
         "frameCount" to maxOf(ManualCaptureService.frameCount, ScrollCaptureService.frameCount),
         "canvasHeight" to maxOf(ManualCaptureService.canvasHeight, ScrollCaptureService.canvasHeight),
-        "direction" to ScrollCaptureService.direction.channelValue,
+        "direction" to ScrollCaptureService.direction,
         "startedAt" to System.currentTimeMillis()
     )
 
