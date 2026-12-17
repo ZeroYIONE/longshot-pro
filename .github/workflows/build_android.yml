@@ -30,13 +30,17 @@ jobs:
 
       # 注意：不要用 android-actions/setup-android@v3，
       # 它会尝试安装已下架的 "tools" 包导致失败（Failed to find package 'tools'）。
-      # ubuntu-latest 自带 Android SDK（/usr/local/lib/android/sdk），直接用 sdkmanager 装组件即可。
-      - name: Accept licenses
-        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
-
-      - name: Install SDK platform 36 & build-tools 36
+      # ubuntu-latest 自带 Android SDK，但 sdkmanager 不在 PATH 里，需要动态查找。
+      - name: Install Android SDK components
         run: |
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+          SDKMANAGER=$(find "$ANDROID_HOME" /usr/local/lib/android -name "sdkmanager" -type f 2>/dev/null | head -1)
+          if [ -z "$SDKMANAGER" ]; then
+            echo "::error::sdkmanager not found"
+            exit 1
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Flutter doctor
         run: flutter doctor -v

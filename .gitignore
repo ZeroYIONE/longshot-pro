@@ -62,10 +62,10 @@ key.properties
 /ios/Config/Local.xcconfig
 
 # 依赖与构建缓存
+# 注意：不能忽略 ios/*.xcodeproj —— Flutter 骨架的 Xcode 工程文件必须提交，
+# 否则云端 flutter build ios 会报 "Expected ios/Runner.xcodeproj but this file is missing"。
 /ios/Pods/
 /ios/.symlinks/
-/ios/*.xcworkspace
-/ios/*.xcodeproj/
 /android/app/src/main/java/io/flutter/plugins/
 /android/build/
 /ios/build/
