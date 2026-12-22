@@ -19,5 +19,4 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  assets:
-    - assets/
+  # 本项目无自定义图片资源，截图/图标全部来自系统或 Material Icons，无需 assets/ 目录

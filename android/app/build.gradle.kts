@@ -35,6 +35,14 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    // AGP 9.x 的 lintVitalAnalyzeRelease 在 Java 17 下有 bug
+    // (NoSuchMethodError: List.removeLast())，自用不需要 lint，直接关掉。
+    lint {
+        disable += listOf("EasterEgg", "StopShip")
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
 }
 
 kotlin {
